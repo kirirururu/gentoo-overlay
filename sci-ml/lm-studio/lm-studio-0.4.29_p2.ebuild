@@ -27,7 +27,7 @@ IDEPEND="
 "
 
 REQUIRES_EXCLUDE="\$ORIGIN/../lib/libpython3.11.so.1.0"
-QA_DESKTOP_FILE="usr/share/applications/lm-studio.desktop"
+QA_DESKTOP_FILE="usr/share/applications/ai.elementlabs.lmstudio.desktop"
 
 src_install() {
 	if ! use cuda; then
@@ -59,8 +59,17 @@ src_install() {
 
 	dosym /opt/LM-Studio/lm-studio usr/bin/lm-studio
 	dosym /opt/LM-Studio/resources/app/.webpack/lms usr/bin/lms
-	doicon -s scalable usr/share/icons/hicolor/0x0/apps/lm-studio.png
-	domenu usr/share/applications/lm-studio.desktop
+
+    doicon -s 16 usr/share/icons/hicolor/16x16/apps/lm-studio.png
+	doicon -s 24 usr/share/icons/hicolor/24x24/apps/lm-studio.png
+	doicon -s 32 usr/share/icons/hicolor/32x32/apps/lm-studio.png
+	doicon -s 48 usr/share/icons/hicolor/48x48/apps/lm-studio.png
+	doicon -s 64 usr/share/icons/hicolor/64x64/apps/lm-studio.png
+	doicon -s 128 usr/share/icons/hicolor/128x128/apps/lm-studio.png
+	doicon -s 256 usr/share/icons/hicolor/256x256/apps/lm-studio.png
+	doicon -s 512 usr/share/icons/hicolor/512x512/apps/lm-studio.png
+
+	domenu usr/share/applications/ai.elementlabs.lmstudio.desktop
 }
 
 pkg_postinst() {
